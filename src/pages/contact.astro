@@ -1,0 +1,53 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/widgets/PageHero.astro';
+import Features from '~/components/widgets/Features.astro';
+import { Icon } from 'astro-icon/components';
+
+const options = [
+  {
+    icon: 'tabler:mail',
+    title: 'Email',
+    text: 'info@cloudgenconsulting.com',
+    href: 'mailto:info@cloudgenconsulting.com',
+  },
+  { icon: 'tabler:message-circle', title: 'Fiverr', text: 'Message @cloudgenconsult', href: 'https://www.fiverr.com/cloudgenconsult' },
+];
+---
+
+<Layout metadata={{ title: 'Contact', description: 'Email info@cloudgenconsulting.com or message Cloudgen Consulting on Fiverr.' }}>
+  <PageHero
+    title="Tell us what you need"
+    subtitle="Email us or send a message on Fiverr. A few lines are enough to start."
+    image="~/assets/images/support.jpg"
+  />
+  <section class="mx-auto grid max-w-5xl gap-6 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20">
+    {
+      options.map(({ icon, title, text, href }) => (
+        <a
+          href={href}
+          class="group flex min-w-0 items-center gap-4 rounded-2xl sm:gap-5 border border-[#c9dff0] bg-white p-5 transition hover:border-primary hover:shadow-lg md:p-8"
+        >
+          <span class="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-primary text-white">
+            <Icon name={icon} class="h-7 w-7" />
+          </span>
+          <span class="min-w-0">
+            <span class="block font-heading text-xl font-bold">{title}</span>
+            <span class="block text-[15px] text-primary sm:text-base group-hover:underline">{text}</span>
+          </span>
+        </a>
+      ))
+    }
+  </section>
+  <Features
+    title="What to include"
+    columns={3}
+    items={[
+      { title: 'The problem', description: 'What isn’t working today, or what you’d like to make possible.', icon: 'tabler:bulb' },
+      { title: 'The users', description: 'Who will use the software, and roughly how many people.', icon: 'tabler:users' },
+      { title: 'Timing and budget', description: 'Any deadline or budget range you already have in mind.', icon: 'tabler:calendar' },
+    ]}
+  >
+    <Fragment slot="bg"><div class="absolute inset-0 bg-[#eaf4fc]"></div></Fragment>
+  </Features>
+</Layout>

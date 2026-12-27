@@ -1,0 +1,44 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/widgets/PageHero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features from '~/components/widgets/Features.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+---
+
+<Layout metadata={{ title: 'About', description: 'Cloudgen Consulting is an in-house IT team in India with 10 years of experience.' }}>
+  <PageHero
+    title="An in-house IT team with 10 years of experience"
+    subtitle="We’re based in India and build, run and support software for our clients."
+    image="~/assets/images/about.jpg"
+  />
+  <Content
+    items={[
+      { title: 'One team throughout', description: 'The people who build your software can also host and support it.' },
+      { title: 'Not tied to one technology', description: 'We choose the languages, frameworks and platforms that fit the job.' },
+      { title: 'Your code is yours', description: 'You get the source code when we launch.' },
+    ]}
+    image={{ src: '~/assets/images/consulting.jpg', alt: 'Laptops and notes on a shared table', aspect: '4/3' }}
+  >
+    <Fragment slot="content">
+      <h2 class="font-heading text-3xl font-bold tracking-tight sm:text-4xl mb-3">Software and the care it needs afterwards</h2>
+      You don’t need one company to build, another to host and a third to support. We cover all of it.
+    </Fragment>
+  </Content>
+  <Features
+    title="How we like to work"
+    columns={3}
+    items={[
+      { title: 'Agreed in writing', description: 'Scope, timeline and price are settled before we start.', icon: 'tabler:file-check' },
+      { title: 'Regular updates', description: 'You see progress and give feedback while it’s easy to change.', icon: 'tabler:messages' },
+      { title: 'Plain language', description: 'We explain choices and costs without jargon.', icon: 'tabler:language' },
+    ]}
+  >
+    <Fragment slot="bg"><div class="absolute inset-0 bg-[#eaf4fc]"></div></Fragment>
+  </Features>
+  <CallToAction
+    layout="banner"
+    title="Let’s talk about your project"
+    actions={[{ variant: 'primary', text: 'Contact us', href: '/contact' }]}
+  />
+</Layout>

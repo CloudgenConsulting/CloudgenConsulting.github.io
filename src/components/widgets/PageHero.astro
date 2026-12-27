@@ -1,0 +1,76 @@
+---
+import Image from '~/components/common/Image.astro';
+import Button from '~/components/ui/Button.astro';
+import type { CallToAction } from '~/types';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  image: string;
+  actions?: CallToAction[];
+  /** Tall version with the fact strip, for the home page. */
+  isHome?: boolean;
+  facts?: { value: string; label: string }[];
+}
+const { title, subtitle, image, actions = [], isHome = false, facts = [] } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-[#071b2d] text-white not-prose">
+  <Image
+    src={image}
+    alt=""
+    class="absolute inset-0 -z-20 !h-full w-full !max-h-none !aspect-auto object-cover"
+    widths={[768, 1280, 1800]}
+    sizes="100vw"
+    width={1800}
+    height={1200}
+    layout="fullWidth"
+    loading="eager"
+    format="webp"
+  />
+  <div
+    class:list={[
+      'absolute inset-0 -z-10',
+      isHome
+        ? 'bg-[linear-gradient(90deg,rgb(7_27_45/0.82)_0%,rgb(7_27_45/0.5)_50%,transparent_85%)]'
+        : 'bg-[linear-gradient(90deg,rgb(7_27_45/0.94)_0%,rgb(7_27_45/0.8)_55%,rgb(7_27_45/0.45)_100%)]',
+    ]}
+  >
+  </div>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class:list={['max-w-3xl', isHome ? 'py-24 md:py-36' : 'py-16 md:py-24']}>
+      <h1 class="font-heading text-4xl font-bold leading-[1.1] tracking-tight text-balance sm:text-5xl md:text-6xl">
+        {title}
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg text-[#d6e6f3] md:text-xl">{subtitle}</p>
+      {
+        actions.length > 0 && (
+          <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+            {actions.map((action) => (
+              <Button
+                {...action}
+                class={
+                  action.variant === 'primary'
+                    ? 'bg-accent border-accent hover:bg-[#b52a16] hover:border-[#b52a16]'
+                    : 'text-white border-white/70 hover:bg-white/10 hover:border-white hover:text-white'
+                }
+              />
+            ))}
+          </div>
+        )
+      }
+    </div>
+    {
+      facts.length > 0 && (
+        <dl class="grid grid-cols-1 gap-6 border-t border-white/25 py-8 sm:grid-cols-3 md:py-10">
+          {facts.map(({ value, label }) => (
+            <div class="flex flex-col">
+              <dt class="order-2 text-[#d6e6f3]">{label}</dt>
+              <dd class="font-heading text-3xl font-bold md:text-4xl">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+  </div>
+</section>

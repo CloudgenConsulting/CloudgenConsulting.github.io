@@ -1,0 +1,78 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/widgets/PageHero.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const services = [
+  {
+    id: 'development',
+    title: 'Development',
+    text: 'Custom software shaped around how your business works, from a first version to a full product.',
+    image: { src: '~/assets/images/development.jpg', alt: 'Source code on a screen' },
+    items: [
+      { title: 'Web apps and websites', description: 'Customer portals, admin panels, dashboards and public sites.' },
+      { title: 'Mobile and desktop apps', description: 'Software for phones, tablets and computers.' },
+      { title: 'APIs and integrations', description: 'Links to payments, online stores, accounting and other systems.' },
+    ],
+  },
+  {
+    id: 'devops',
+    title: 'DevOps',
+    text: 'The setup that gets new versions out safely and keeps your software running.',
+    image: { src: '~/assets/images/devops.jpg', alt: 'Cabling in a server rack' },
+    items: [
+      { title: 'Cloud hosting', description: 'Servers, databases and storage set up for your needs.' },
+      { title: 'Automated releases', description: 'Tested updates that go live in a repeatable way.' },
+      { title: 'Monitoring', description: 'Checks that show when something needs attention.' },
+    ],
+  },
+  {
+    id: 'support',
+    title: 'Support',
+    text: 'Ongoing care for software you already rely on, whether or not we built it.',
+    image: { src: '~/assets/images/support.jpg', alt: 'Laptop showing code on a desk' },
+    items: [
+      { title: 'Fixes', description: 'We find the cause of a problem and correct it.' },
+      { title: 'Updates', description: 'New features, newer versions and routine maintenance.' },
+      { title: 'Security', description: 'Server hardening and security updates.' },
+    ],
+  },
+  {
+    id: 'consulting',
+    title: 'Consulting',
+    text: 'Straight answers before you spend money on building.',
+    image: { src: '~/assets/images/consulting.jpg', alt: 'Laptops and notes on a shared table' },
+    items: [
+      { title: 'Planning', description: 'What to build first, and what can wait.' },
+      { title: 'Technology choice', description: 'Options compared for your budget, team and goals.' },
+      { title: 'System review', description: 'A clear view of what you have and how to improve it.' },
+    ],
+  },
+];
+---
+
+<Layout metadata={{ title: 'Services', description: 'Software development, DevOps, support and consulting from Cloudgen Consulting.' }}>
+  <PageHero
+    title="Development, DevOps, support and consulting"
+    subtitle="Use one service or all four. The same in-house team stays with you throughout."
+    image="~/assets/images/devops.jpg"
+  />
+  {
+    services.map(({ id, title, text, image, items }, i) => (
+      <Content id={id} isReversed={i % 2 === 1} items={items} image={{ ...image, aspect: '4/3' }}>
+        <Fragment slot="content">
+          <h2 class="font-heading text-3xl font-bold tracking-tight sm:text-4xl mb-3">{title}</h2>
+          {text}
+        </Fragment>
+        <Fragment slot="bg">{i % 2 === 1 && <div class="absolute inset-0 bg-[#eaf4fc]" />}</Fragment>
+      </Content>
+    ))
+  }
+  <CallToAction
+    layout="banner"
+    title="Not sure which one you need?"
+    subtitle="Tell us the problem and we’ll suggest where to start."
+    actions={[{ variant: 'primary', text: 'Contact us', href: '/contact' }]}
+  />
+</Layout>

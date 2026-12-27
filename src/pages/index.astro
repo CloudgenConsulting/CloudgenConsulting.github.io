@@ -1,0 +1,126 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/widgets/PageHero.astro';
+import Bento from '~/components/widgets/Bento.astro';
+import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE } from 'astrowind:config';
+
+const metadata = { title: 'Cloudgen Consulting | Software, DevOps and IT support', ignoreTitleTemplate: true };
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE?.name,
+  url: SITE?.site,
+  email: 'info@cloudgenconsulting.com',
+};
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={schema} />
+
+  <PageHero
+    isHome
+    title="Software built, launched and looked after by one team"
+    subtitle="Cloudgen Consulting designs custom software, runs it in the cloud and supports it long after launch."
+    image="~/assets/images/hero.jpg"
+    actions={[
+      { variant: 'primary', text: 'Start a project', href: '/contact' },
+      { text: 'See our services', href: '/services' },
+    ]}
+    facts={[
+      { value: '10 years', label: 'building software' },
+      { value: '4 services', label: 'from one in-house team' },
+      { value: 'Any stack', label: 'chosen to suit your project' },
+    ]}
+  />
+
+  <Bento
+    id="services"
+    title="What we do"
+    subtitle="Bring us a new idea, an existing system or a single fix."
+    columns={3}
+    items={[
+      {
+        title: 'Development',
+        description: 'Web apps, mobile apps, desktop tools and APIs built around the way you work.',
+        image: { src: '~/assets/images/development.jpg', alt: 'Source code on a screen' },
+        span: 2,
+        href: '/services#development',
+      },
+      {
+        title: 'DevOps',
+        description: 'Cloud hosting, automated releases and monitoring.',
+        image: { src: '~/assets/images/devops.jpg', alt: 'Cabling in a server rack' },
+        href: '/services#devops',
+      },
+      {
+        title: 'Support',
+        description: 'Fixes, updates and security for software you rely on.',
+        image: { src: '~/assets/images/support.jpg', alt: 'Laptop showing code on a desk' },
+        href: '/services#support',
+      },
+      {
+        title: 'Consulting',
+        description: 'Clear advice on what to build, which technology to use and how to improve what you have.',
+        image: { src: '~/assets/images/consulting.jpg', alt: 'Laptops and notes on a shared table' },
+        span: 2,
+        href: '/services#consulting',
+      },
+    ]}
+  />
+
+  <Features
+    id="solutions"
+    title="What we can build for you"
+    columns={3}
+    items={[
+      { title: 'Websites and web apps', description: 'Sites and full applications that work on any screen.', icon: 'tabler:browser' },
+      { title: 'Mobile and desktop apps', description: 'Apps for phones, tablets and computers.', icon: 'tabler:devices' },
+      { title: 'Portals and dashboards', description: 'One place for customers and staff to see what matters.', icon: 'tabler:layout-dashboard' },
+      { title: 'Booking and internal tools', description: 'Software that replaces spreadsheets and manual steps.', icon: 'tabler:calendar-check' },
+      { title: 'Integrations', description: 'Payments, online stores, accounting and other systems, connected.', icon: 'tabler:plug-connected' },
+      { title: 'AI and automation', description: 'Routine work handed to AI while people keep the final say.', icon: 'tabler:robot' },
+    ]}
+  >
+    <Fragment slot="bg"><div class="absolute inset-0 bg-[#eaf4fc]"></div></Fragment>
+  </Features>
+
+  <Steps
+    id="process"
+    title="How a project runs"
+    items={[
+      { title: 'Tell us', description: 'Describe the problem and who will use the software.', icon: 'tabler:message-circle' },
+      { title: 'Agree', description: 'We settle the scope, timeline and price in writing before work starts.', icon: 'tabler:file-check' },
+      { title: 'Build', description: 'We share progress as we go, so you can give feedback.', icon: 'tabler:code' },
+      { title: 'Launch', description: 'We test it, launch it and hand over the source code.', icon: 'tabler:rocket' },
+    ]}
+    image={{ src: '~/assets/images/about.jpg', alt: 'Office towers seen from street level' }}
+  />
+
+  <FAQs
+    title="Common questions"
+    columns={2}
+    items={[
+      { title: 'Which technologies do you use?', description: 'We work across a wide range of languages, frameworks and platforms. We choose what fits your project, or work with what you already have.' },
+      { title: 'Can you take over existing software?', description: 'Yes. We can fix, update or extend a system that someone else built.' },
+      { title: 'Will I get the source code?', description: 'Yes. We hand over the source code at launch.' },
+      { title: 'Do you help after launch?', description: 'Yes. We offer support for fixes, updates, hosting and security.' },
+    ]}
+  >
+    <Fragment slot="bg"><div class="absolute inset-0 bg-[#eaf4fc]"></div></Fragment>
+  </FAQs>
+
+  <CallToAction
+    layout="banner"
+    title="Have something to build or fix?"
+    subtitle="Send us a few lines about your project and what you need it to do."
+    actions={[
+      { variant: 'primary', text: 'Email us', href: 'mailto:info@cloudgenconsulting.com', icon: 'tabler:mail' },
+      { text: 'Contact options', href: '/contact' },
+    ]}
+  />
+</Layout>
