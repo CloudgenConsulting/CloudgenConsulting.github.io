@@ -1,7 +1,7 @@
 import { getPermalink } from './utils/permalinks';
 
 const email = 'mailto:info@cloudgenconsulting.com';
-const fiverr = 'https://www.fiverr.com/cloudgenconsult';
+const fiverr = 'https://www.fiverr.com/cloudgensales';
 
 export const headerData = {
   links: [
